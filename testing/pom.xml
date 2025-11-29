@@ -3,8 +3,25 @@
   <groupId>jenkins</groupId>
   <artifactId>testing</artifactId>
   <version>0.0.1-SNAPSHOT</version>
-  
-   <dependencies>
+    <packaging>pom</packaging>
+    <modules>
+        <module>LearnJava</module>
+    </modules>
+
+    <dependencies>
+       <!-- https://mvnrepository.com/artifact/io.cucumber/cucumber-java -->
+       <dependency>
+           <groupId>io.cucumber</groupId>
+           <artifactId>cucumber-java</artifactId>
+           <version>7.30.0</version>
+       </dependency>
+       <!-- https://mvnrepository.com/artifact/io.cucumber/cucumber-junit -->
+       <dependency>
+           <groupId>io.cucumber</groupId>
+           <artifactId>cucumber-junit</artifactId>
+           <version>7.14.0</version>
+           <scope>test</scope>
+       </dependency>
   	<dependency>
     <groupId>org.testng</groupId>
     <artifactId>testng</artifactId>
@@ -70,9 +87,12 @@
             <configuration>
                 <suiteXmlFiles>
                     <suiteXmlFile>testng.xml</suiteXmlFile>
-                    
+
                 </suiteXmlFiles>
-            </configuration>
+                <includes>
+                    <include>**/CucumberFeatureTest.java</include>
+                </includes>
+            </configuration>tex
         </plugin>
     </plugins>
 </build>
